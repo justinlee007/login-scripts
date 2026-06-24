@@ -1,4 +1,5 @@
 # Git aliases
+alias gs='git status'
 alias go="git checkout"          # switch branch
 alias gob="git checkout -b"      # new branch
 alias gom="git checkout master"
