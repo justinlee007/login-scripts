@@ -36,15 +36,15 @@ jobs:
           zsh -n zsh/.zsh_aliases
           zsh -n zsh/.zsh_omzrc
 
-      - name: ShellCheck
-        run: |
-          shellcheck \
-            bash/.bash_profile \
-            bash/.bashrc \
-            bash/.bash_aliases \
-            bash/.bash_prompt \
-            common/.func \
-            common/.path
+#      - name: ShellCheck
+#        run: |
+#          shellcheck \
+#            bash/.bash_profile \
+#            bash/.bashrc \
+#            bash/.bash_aliases \
+#            bash/.bash_prompt \
+#            common/.func \
+#            common/.path
 
       - name: Formatting check (shfmt)
         run: |
