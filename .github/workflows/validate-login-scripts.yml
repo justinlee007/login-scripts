@@ -1,0 +1,68 @@
+name: Validate login scripts
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  syntax-lint-smoke:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh shellcheck shfmt
+
+      - name: Bash syntax checks
+        run: |
+          bash -n bash/.bash_profile
+          bash -n bash/.bashrc
+          bash -n bash/.bash_aliases
+          bash -n bash/.bash_prompt
+          bash -n common/.func
+          bash -n common/.path
+
+      - name: Zsh syntax checks
+        run: |
+          zsh -n zsh/.zprofile
+          zsh -n zsh/.zshenv
+          zsh -n zsh/.zshrc
+          zsh -n zsh/.zsh_aliases
+          zsh -n zsh/.zsh_omzrc
+
+#      - name: ShellCheck
+#        run: |
+#          shellcheck \
+#            bash/.bash_profile \
+#            bash/.bashrc \
+#            bash/.bash_aliases \
+#            bash/.bash_prompt \
+#            common/.func \
+#            common/.path
+
+#      - name: Formatting check (shfmt)
+#        run: |
+#          shfmt -d \
+#            bash/.bash_profile \
+#            bash/.bashrc \
+#            bash/.bash_aliases \
+#            bash/.bash_prompt \
+#            common/.func \
+#            common/.path \
+#            zsh/.zprofile \
+#            zsh/.zshenv \
+#            zsh/.zshrc \
+#            zsh/.zsh_aliases \
+#            zsh/.zsh_omzrc
+
+#      - name: Smoke tests
+#        run: |
+#          chmod +x tests/smoke.sh
+#          tests/smoke.sh
+

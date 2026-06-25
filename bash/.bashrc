@@ -25,6 +25,7 @@ set -o vi
 # enable programmable completion features 
 if [ -f /opt/local/etc/bash_completion ]; then
     . /opt/local/etc/bash_completion
+fi
 
 if [ -f ~/bin/git-completion.bash ]; then
   . ~/bin/git-completion.bash
