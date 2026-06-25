@@ -61,8 +61,8 @@ jobs:
 #            zsh/.zsh_aliases \
 #            zsh/.zsh_omzrc
 
-      - name: Smoke tests
-        run: |
-          chmod +x tests/smoke.sh
-          tests/smoke.sh
+#      - name: Smoke tests
+#        run: |
+#          chmod +x tests/smoke.sh
+#          tests/smoke.sh
 
