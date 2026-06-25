@@ -46,23 +46,23 @@ jobs:
 #            common/.func \
 #            common/.path
 
-#      - name: Formatting check (shfmt)
-#        run: |
-#          shfmt -d \
-#            bash/.bash_profile \
-#            bash/.bashrc \
-#            bash/.bash_aliases \
-#            bash/.bash_prompt \
-#            common/.func \
-#            common/.path \
-#            zsh/.zprofile \
-#            zsh/.zshenv \
-#            zsh/.zshrc \
-#            zsh/.zsh_aliases \
-#            zsh/.zsh_omzrc
+      - name: Formatting check (shfmt)
+        run: |
+          shfmt -d \
+            bash/.bash_profile \
+            bash/.bashrc \
+            bash/.bash_aliases \
+            bash/.bash_prompt \
+            common/.func \
+            common/.path \
+            zsh/.zprofile \
+            zsh/.zshenv \
+            zsh/.zshrc \
+            zsh/.zsh_aliases \
+            zsh/.zsh_omzrc
 
-#      - name: Smoke tests
-#        run: |
-#          chmod +x tests/smoke.sh
-#          tests/smoke.sh
+      - name: Smoke tests
+        run: |
+          chmod +x tests/smoke.sh
+          tests/smoke.sh
 
